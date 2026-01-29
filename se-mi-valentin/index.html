@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¿Querés ser mi San Valentín?</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              strawberry: "#FF4D6D",
+              berry: "#590D22",
+              softpink: "#FFF5F5",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Font Awesome para íconos de corazón -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body
+    class="min-h-screen w-full bg-softpink text-berry flex items-center justify-center overflow-hidden"
+    style="font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  >
+    <div
+      id="app"
+      class="relative w-full h-screen flex items-center justify-center px-4"
+    >
+      <!-- Estado inicial: sobre flotando -->
+      <div
+        id="initial-screen"
+        class="absolute inset-0 flex flex-col items-center justify-center gap-8 transition-opacity duration-500 z-20"
+      >
+        <div class="flex flex-col items-center gap-4">
+          <h1 class="text-2xl sm:text-3xl font-semibold text-berry text-center">
+            Tengo algo para preguntarte
+            <i class="fa-solid fa-heart text-strawberry"></i>
+          </h1>
+
+          <!-- Sobre -->
+          <button
+            id="envelope"
+            class="envelope floating relative mt-4 focus:outline-none"
+            aria-label="Abrir carta"
+          >
+            <div class="envelope-body"></div>
+            <div class="envelope-top"></div>
+            <div class="envelope-letter flex items-center justify-center">
+              <i class="fa-solid fa-heart text-strawberry text-3xl"></i>
+            </div>
+          </button>
+
+          <p class="text-sm text-berry/70 text-center max-w-sm mt-4">
+            Tocá el sobre para abrir la carta 💌
+          </p>
+        </div>
+      </div>
+
+      <!-- Contenedor de interacción (carta + botones) -->
+      <div
+        id="question-layer"
+        class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-500 z-10 hidden"
+      >
+        <!-- Contenedor de juego para posicionar el botón NO dentro del viewport -->
+        <div
+          id="playground"
+          class="relative w-full h-full overflow-hidden flex items-center justify-center"
+        >
+          <!-- Carta -->
+          <div
+            id="card"
+            class="pointer-events-auto bg-white/90 border border-rose-200 rounded-3xl shadow-xl max-w-md w-11/12 sm:w-[420px] px-6 py-8 sm:px-8 sm:py-10 relative scrapbook-card"
+          >
+            <!-- Esquinas tipo scrapbook -->
+            <span class="scrap-dot scrap-dot-tl"></span>
+            <span class="scrap-dot scrap-dot-tr"></span>
+            <span class="scrap-dot scrap-dot-bl"></span>
+            <span class="scrap-dot scrap-dot-br"></span>
+
+            <div class="flex flex-col gap-4 items-center text-center">
+              <p class="text-sm uppercase tracking-[0.25em] text-berry/70">
+                San Valentín
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-semibold text-berry leading-snug">
+                ¿Querés ser mi San Valentín?
+                <span class="inline-block align-middle">
+                  <i class="fa-solid fa-heart text-strawberry"></i>
+                </span>
+              </h2>
+              <p class="text-berry/80 text-sm sm:text-base max-w-xs">
+                Pensalo bien... pero el universo entero está conspirando para que
+                digas que sí.
+              </p>
+            </div>
+
+             <!-- Botones SÍ / NO -->
+             <div
+             id="buttons-container"
+             class="mt-8 flex flex-col items-center gap-4 relative"
+           >
+             <button
+               id="yes-button"
+               class="yes-btn inline-flex items-center justify-center px-10 py-3 rounded-full bg-strawberry text-white font-semibold text-lg shadow-md shadow-rose-200 hover:shadow-xl hover:bg-rose-500 transition-transform duration-300 ease-out transform origin-center z-20"
+             >
+               SÍ, obvio
+               <i class="fa-solid fa-heart ms-2 text-white"></i>
+             </button>
+
+             <p class="mt-16 text-xs text-berry/50 max-w-[14rem] text-center">
+               Spoiler: el botón <span class="font-semibold">NO</span> nunca se
+               deja apretar.
+             </p>
+           </div>
+         </div>
+
+         <!-- Botón NO (posicionado debajo del botón SÍ) -->
+         <button
+           id="no-button"
+           class="no-btn absolute pointer-events-auto px-5 py-2 rounded-full border border-rose-300 bg-white/90 text-berry text-sm shadow-sm cursor-pointer z-30"
+           style="top: calc(50% + 90px); left: 50%; transform: translate(-50%, 0);"
+         >
+           No.
+         </button>
+       </div>
+     </div>
+
+
+      <!-- Pantalla de éxito CON GALERÍA DE FOTOS -->
+      <div
+        id="success-screen"
+        class="absolute inset-0 flex flex-col items-center justify-center gap-6 opacity-0 pointer-events-none transition-opacity duration-700 overflow-y-auto py-8"
+      >
+        <div
+          class="bg-white/90 border border-rose-200 rounded-3xl shadow-xl px-6 py-8 sm:px-10 sm:py-10 max-w-2xl w-11/12 text-center"
+        >
+          <h2 class="text-2xl sm:text-3xl font-semibold text-berry mb-4">
+            ¡Sabía que ibas a decir que sí mi amor!
+            <span class="inline-block align-middle">
+              <i class="fa-solid fa-heart text-strawberry"></i>
+            </span>
+          </h2>
+          <p class="text-berry/80 text-sm sm:text-base mb-8">
+            Gracias por hacerme la persona más feliz del mundo. Te amo mi vida❤️
+          </p>
+
+          <!-- Galería de 3 fotos estilo polaroid -->
+          <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-8">
+            <!-- Foto 1 -->
+            <div class="polaroid">
+              <div class="w-40 h-40 sm:w-48 sm:h-48 overflow-hidden rounded">
+                <img
+                  src="C:\Users\bauti\Desktop\be-my-valentine\pics\foto_abril_bauti3.jpg"
+                  alt="Nosotros 1"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <p class="text-xs text-gray-600 mt-2 font-handwriting"></p>
+            </div>
+
+            <!-- Foto 2 (centro, un poco más grande) -->
+            <div class="polaroid" style="transform: rotate(0deg) scale(1.1);">
+              <div class="w-44 h-44 sm:w-52 sm:h-52 overflow-hidden rounded">
+                <img
+                  src="C:\Users\bauti\Desktop\be-my-valentine\pics\foto_abril_bauti.jpg"
+                  alt="Nosotros 2"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <p class="text-xs text-gray-600 mt-2 font-handwriting">Mi favorita 💙</p>
+            </div>
+
+            <!-- Foto 3 -->
+            <div class="polaroid">
+              <div class="w-40 h-40 sm:w-48 sm:h-48 overflow-hidden rounded">
+                <img
+                  src="C:\Users\bauti\Desktop\be-my-valentine\pics\foto_abril_bauti2.jpg"
+                  alt="Nosotros 3"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <p class="text-xs text-gray-600 mt-2 font-handwriting"></p>
+            </div>
+          </div>
+
+          <!-- Mensaje final con toque de azul -->
+          <div class="bg-gradient-to-r from-pink-50 via-blue-50 to-pink-50 rounded-2xl p-6 border border-blue-100">
+            <p class="text-berry/90 text-sm sm:text-base leading-relaxed">
+              Cada momento con vos es especial. Gracias por aceptar ser mi valentín. ¡Me haces muy feliz!
+              <span class="inline-block">💙❤️</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- canvas-confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- Lógica de interacción -->
+    <script src="./script.js"></script>
+  </body>
+</html>
+

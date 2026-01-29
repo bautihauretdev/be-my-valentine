@@ -1,0 +1,207 @@
+:root {
+  --val-bg: #fff5f5;
+  --val-primary: #ff4d6d;
+  --val-text: #590d22;
+}
+
+/* -------- Sobre flotando -------- */
+
+.envelope {
+  width: 190px;
+  height: 130px;
+  position: relative;
+  cursor: pointer;
+  transform-origin: center center;
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  background: #ffe3e8;
+  border-radius: 16px;
+  box-shadow: 0 14px 30px rgba(89, 13, 34, 0.18);
+  overflow: hidden;
+}
+
+.envelope-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 70%;
+  background: linear-gradient(135deg, #ff99ac, #ff4d6d);
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top center;
+  transition: transform 0.6s ease-in-out;
+}
+
+.envelope-letter {
+  position: absolute;
+  inset: 12px 18px 10px;
+  background: #fff;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 20px rgba(89, 13, 34, 0.15);
+}
+
+.floating {
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(1.5deg);
+  }
+}
+
+/* -------- Animación apertura del sobre -------- */
+
+.envelope-open .envelope-top {
+  transform: rotateX(180deg);
+}
+
+.envelope-open .envelope-letter {
+  animation: letter-pop 0.6s ease-out forwards;
+}
+
+@keyframes letter-pop {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* -------- Fade screens -------- */
+
+.fade-out {
+  animation: fade-out 0.6s ease forwards;
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.7s ease forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* -------- Scrapbook card & photo -------- */
+
+.scrapbook-card {
+  transform: rotate(-1.2deg);
+  transition: transform 0.3s ease;
+}
+
+.scrapbook-card:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.scrap-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--val-primary);
+  box-shadow: 0 4px 8px rgba(89, 13, 34, 0.28);
+}
+
+.scrap-dot-tl {
+  top: -6px;
+  left: 18px;
+}
+
+.scrap-dot-tr {
+  top: -6px;
+  right: 18px;
+}
+
+.scrap-dot-bl {
+  bottom: -6px;
+  left: 28px;
+}
+
+.scrap-dot-br {
+  bottom: -6px;
+  right: 28px;
+}
+
+.scrapbook-photo {
+  transform: rotate(2deg);
+}
+
+.photo-tape {
+  position: absolute;
+  width: 46px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 14px rgba(89, 13, 34, 0.25);
+  border-radius: 4px;
+  opacity: 0.95;
+}
+
+.photo-tape-top-left {
+  top: -10px;
+  left: 18px;
+  transform: rotate(-12deg);
+}
+
+.photo-tape-top-right {
+  top: -12px;
+  right: 22px;
+  transform: rotate(8deg);
+}
+
+/* -------- Botones SÍ / NO -------- */
+
+.yes-btn {
+  will-change: transform;
+}
+
+.no-btn {
+  position: relative;
+  touch-action: manipulation;
+  will-change: transform, top, left;
+  transition: top 0.18s ease-out, left 0.18s ease-out, transform 0.18s ease-out;
+}
+
+/* En móviles, el área de botones ocupa toda la pantalla
+   para que el botón NO jamás salga del viewport */
+@media (max-width: 640px) {
+  #playground {
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
